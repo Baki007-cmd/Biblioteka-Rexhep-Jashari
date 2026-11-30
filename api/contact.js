@@ -9,7 +9,7 @@ module.exports = async (req,res) => {
  const key=process.env.RESEND_API_KEY,to=process.env.CONTACT_TO_EMAIL,from=process.env.CONTACT_FROM_EMAIL;
  if(!key||!to||!from)return res.status(503).json({error:'Contact email not configured'});
  try{
- const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({from,to:[to],reply_to:email,subject:'Biblioteka Rexhep Jashari — mesazh nga formulari',text:'Emri: '+name+'\nEmaili: '+email+'\n\n'+message})});
+ const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({from,to:[to],reply_to:email,subject:'Mesazh nga Biblioteka e Rexhep Jasharit',text:'Emri: '+name+'\nEmaili: '+email+'\n\n'+message})});
  if(!response.ok)return res.status(502).json({error:'Delivery failed'});
  return res.status(200).json({ok:true});
  }catch(e){return res.status(502).json({error:'Delivery failed'})}
